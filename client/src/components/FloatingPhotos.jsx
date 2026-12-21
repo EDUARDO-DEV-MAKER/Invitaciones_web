@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 const fotos = [
   { src: '/catalogo/invitacion-1.svg', alt: 'Invitación de boda', className: 'w-40 md:w-48 -rotate-6 left-0 top-8', duracion: 6, retraso: 0 },
   { src: '/catalogo/invitacion-2.svg', alt: 'Invitación de XV años', className: 'w-44 md:w-56 rotate-3 right-0 top-0', duracion: 7, retraso: 0.8 },
-  { src: '/catalogo/invitacion-3.svg', alt: 'Invitación de bautizo', className: 'w-36 md:w-44 rotate-2 left-10 bottom-0', duracion: 5.5, retraso: 1.6 },
+  { src: '/catalogo/invitacion-3.svg', alt: 'Invitación de bautizo', className: 'w-36 md:w-44 rotate-2 left-20 md:left-28 bottom-0', duracion: 5.5, retraso: 1.6 },
 ];
 
 export default function FloatingPhotos() {
