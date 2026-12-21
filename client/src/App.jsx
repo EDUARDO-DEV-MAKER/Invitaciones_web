@@ -252,25 +252,22 @@ export default function App() {
       </section>
 
       {/* Cotizar */}
-      <section id="cotizar" className="max-w-5xl mx-auto px-6 pb-24 scroll-mt-20">
-        <div className="relative overflow-hidden rounded-3xl bg-brand-400 px-8 py-16 text-center shadow-lg">
-          <div className="pointer-events-none absolute -top-16 -left-16 size-64 rounded-full bg-brand-300/60 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-20 -right-10 size-72 rounded-full bg-brand-500/40 blur-2xl" />
-          <div className="relative">
-            <p className="text-xs tracking-[0.3em] uppercase text-stone-800/70">Cotización</p>
-            <h2 className="font-titulo text-3xl md:text-5xl font-bold text-stone-900 mt-3">
-              ¿Listo para tu invitación?
-            </h2>
-            <p className="text-stone-800 mt-4 max-w-xl mx-auto">
-              Cuéntanos sobre tu evento y te enviamos una cotización personalizada.
-            </p>
-            <span
-              aria-disabled="true"
-              className="mt-10 inline-flex items-center gap-2 rounded-full bg-stone-900 px-8 py-3 text-sm font-semibold text-white opacity-80"
-            >
-              <MessageCircle className="size-4" /> Cotizar por WhatsApp · próximamente
-            </span>
-          </div>
+      <section id="cotizar" className="max-w-4xl mx-auto px-6 pb-24 scroll-mt-20">
+        <div className="rounded-3xl bg-white px-8 py-14 text-center ring-1 ring-stone-200 shadow-sm">
+          <div className="mx-auto h-1 w-16 rounded-full bg-brand-500" />
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-900 mt-8">
+            ¿Listo para tu invitación?
+          </h2>
+          <p className="text-stone-500 mt-3 max-w-xl mx-auto">
+            Cuéntanos sobre tu evento y te enviamos una cotización personalizada.
+          </p>
+          <span
+            aria-disabled="true"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-500 px-8 py-3 text-sm font-semibold text-stone-900 opacity-90"
+          >
+            <MessageCircle className="size-4" /> Cotizar por WhatsApp
+          </span>
+          <p className="mt-3 text-xs text-stone-400">Disponible próximamente</p>
         </div>
       </section>
 
