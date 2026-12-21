@@ -25,7 +25,11 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
         {/* Menú de escritorio */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-stone-600 hover:text-brand-700 transition">
+            <a
+              key={l.href}
+              href={l.href}
+              className="relative text-sm font-medium text-stone-600 hover:text-stone-900 transition after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-brand-500 after:transition-all hover:after:w-full"
+            >
               {l.label}
             </a>
           ))}
