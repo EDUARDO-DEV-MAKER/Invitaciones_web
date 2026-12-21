@@ -252,51 +252,59 @@ export default function App() {
       </section>
 
       {/* Cotizar */}
-      <section id="cotizar" className="max-w-4xl mx-auto px-6 pb-24 scroll-mt-20">
-        <div className="rounded-3xl bg-stone-900 text-center px-8 py-16 shadow-xl">
-          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-white">¿Listo para tu invitación?</h2>
-          <p className="text-stone-300 mt-3 max-w-xl mx-auto">
-            Cuéntanos sobre tu evento y te enviamos una cotización.
-          </p>
-          <Button size="lg" variant="secondary" className="mt-8" disabled>
-            <MessageCircle /> Cotizar por WhatsApp (próximamente)
-          </Button>
+      <section id="cotizar" className="max-w-5xl mx-auto px-6 pb-24 scroll-mt-20">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-400 px-8 py-16 text-center shadow-lg">
+          <div className="pointer-events-none absolute -top-16 -left-16 size-64 rounded-full bg-brand-300/60 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-20 -right-10 size-72 rounded-full bg-brand-500/40 blur-2xl" />
+          <div className="relative">
+            <p className="text-xs tracking-[0.3em] uppercase text-stone-800/70">Cotización</p>
+            <h2 className="font-titulo text-3xl md:text-5xl font-bold text-stone-900 mt-3">
+              ¿Listo para tu invitación?
+            </h2>
+            <p className="text-stone-800 mt-4 max-w-xl mx-auto">
+              Cuéntanos sobre tu evento y te enviamos una cotización personalizada.
+            </p>
+            <span
+              aria-disabled="true"
+              className="mt-10 inline-flex items-center gap-2 rounded-full bg-stone-900 px-8 py-3 text-sm font-semibold text-white opacity-80"
+            >
+              <MessageCircle className="size-4" /> Cotizar por WhatsApp · próximamente
+            </span>
+          </div>
         </div>
       </section>
 
       {/* Pie de página */}
-      <footer className="bg-stone-900 text-stone-300">
-        <div className="max-w-6xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-3">
+      <footer className="border-t border-brand-200 bg-brand-50 text-stone-700">
+        <div className="max-w-6xl mx-auto px-6 py-14 grid gap-12 md:grid-cols-3">
           <div>
-            <div className="inline-block rounded-2xl bg-white p-3">
-              <img src="/brand/logo.webp" alt="cafe_invitaciones" className="h-14 w-auto" />
-            </div>
-            <p className="mt-5 text-sm text-stone-400 max-w-xs">
+            <img src="/brand/logo.webp" alt="cafe_invitaciones" className="h-16 w-auto mix-blend-multiply" />
+            <p className="mt-5 text-sm text-stone-600 max-w-xs">
               Invitaciones web elegantes para bodas, XV años, bautizos y cumpleaños.
             </p>
           </div>
 
           <div>
-            <h3 className="font-titulo text-lg font-bold text-white">Explora</h3>
+            <h3 className="font-titulo text-lg font-bold text-stone-900">Explora</h3>
             <ul className="mt-4 space-y-3 text-sm">
-              <li><a href="#servicios" className="hover:text-brand-400 transition">Servicios</a></li>
-              <li><a href="#catalogo" className="hover:text-brand-400 transition">Catálogo</a></li>
-              <li><a href="#paquetes" className="hover:text-brand-400 transition">Paquetes</a></li>
-              <li><a href="#faq" className="hover:text-brand-400 transition">Preguntas frecuentes</a></li>
+              <li><a href="#servicios" className="hover:text-brand-700 transition">Servicios</a></li>
+              <li><a href="#catalogo" className="hover:text-brand-700 transition">Catálogo</a></li>
+              <li><a href="#paquetes" className="hover:text-brand-700 transition">Paquetes</a></li>
+              <li><a href="#faq" className="hover:text-brand-700 transition">Preguntas frecuentes</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-titulo text-lg font-bold text-white">Contacto</h3>
+            <h3 className="font-titulo text-lg font-bold text-stone-900">Contacto</h3>
             <ul className="mt-4 space-y-3 text-sm">
-              <li><a href="#cotizar" className="hover:text-brand-400 transition">Cotizar por WhatsApp</a></li>
-              <li className="text-stone-400">Horario de atención: próximamente</li>
+              <li><a href="#cotizar" className="hover:text-brand-700 transition">Cotizar por WhatsApp</a></li>
+              <li className="text-stone-500">Horario de atención: próximamente</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-stone-800">
-          <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+        <div className="border-t border-brand-200">
+          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
             <p>© {new Date().getFullYear()} cafe_invitaciones. Todos los derechos reservados.</p>
             <p>Hecho para celebrar momentos.</p>
           </div>
