@@ -267,7 +267,7 @@ export default function App() {
       {/* Pie de página */}
       <footer className="border-t border-stone-200 bg-white">
         <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="font-titulo text-lg font-bold text-stone-800">cafe_invitaciones</p>
+          <img src="/brand/logo.webp" alt="cafe_invitaciones" className="h-10 w-auto mix-blend-multiply" />
           <nav className="flex flex-wrap justify-center gap-6 text-sm text-stone-600">
             <a href="#servicios" className="hover:text-rose-500 transition">Servicios</a>
             <a href="#catalogo" className="hover:text-rose-500 transition">Catálogo</a>
