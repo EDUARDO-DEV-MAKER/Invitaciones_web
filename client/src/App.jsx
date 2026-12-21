@@ -100,7 +100,6 @@ export default function App() {
             transition={{ duration: 0.8 }}
             className="text-center lg:text-left"
           >
-            <Badge variant="secondary" className="mb-6">✨ Invitaciones digitales</Badge>
             <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-tight">
               Tu evento
               <span className="block font-script text-rose-400 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
@@ -132,7 +131,7 @@ export default function App() {
             <div className="relative rounded-[2.5rem] bg-stone-900 p-3 shadow-2xl ring-1 ring-black/10">
               <div className="rounded-[2rem] overflow-hidden bg-white aspect-[9/16]">
                 <img
-                  src="/catalogo/invitacion-1.svg"
+                  src="/catalogo/invitacion-2.svg"
                   alt="Ejemplo de invitación digital"
                   className="size-full object-cover"
                 />
