@@ -226,6 +226,12 @@ export default function App() {
           })}
         </div>
       </section>
+
+      {/* Cotizar (aquí irá el contacto por WhatsApp) */}
+      <section id="cotizar" className="max-w-3xl mx-auto px-6 pb-24 text-center scroll-mt-20">
+        <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Cotizar</h2>
+        <p className="text-stone-500 mt-2">Pronto podrás pedir tu cotización por WhatsApp</p>
+      </section>
     </div>
   );
 }
