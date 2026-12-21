@@ -12,7 +12,7 @@ import {
 const catalogo = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,
   nombre: `Invitación ${i + 1}`,
-  imagen: null,
+  imagen: `/catalogo/invitacion-${i + 1}.svg`,
   enlace: '#',
 }));
 
