@@ -12,12 +12,13 @@ import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
 
-// Catálogo de 10 invitaciones. Cambia `imagen` y `enlace` cuando tengas los diseños reales.
+// Catálogo de 10 invitaciones. Pon en `enlace` la URL de cada página (ej. 'https://tu-sitio.com/boda-1').
+// Mientras `enlace` sea null, la tarjeta no redirige.
 const catalogo = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,
   nombre: `Invitación ${i + 1}`,
   imagen: `/catalogo/invitacion-${i + 1}.svg`,
-  enlace: '#',
+  enlace: null,
 }));
 
 const servicios = [
@@ -160,7 +161,7 @@ export default function App() {
           {catalogo.map((c, i) => (
             <motion.a
               key={c.id}
-              href={c.enlace}
+              href={c.enlace || undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
