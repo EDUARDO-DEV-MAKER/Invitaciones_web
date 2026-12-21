@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // Enlaces de la barra: cada uno apunta a una sección de la página.
@@ -12,20 +12,11 @@ const navLinks = [
 
 export default function Navbar({ marca = 'cafe_invitaciones' }) {
   const [abierto, setAbierto] = useState(false);
-  const [desplazado, setDesplazado] = useState(false);
-
-  // Agrega sombra a la barra cuando la página ya no está arriba del todo
-  useEffect(() => {
-    const onScroll = () => setDesplazado(window.scrollY > 10);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
   const cerrar = () => setAbierto(false);
 
   return (
     <>
-    <header className={`sticky top-0 z-10 backdrop-blur bg-white/80 border-b transition-shadow duration-300 ${desplazado ? 'shadow-md' : 'shadow-none'}`}>
+    <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
         <a href="#" aria-label={marca} className="inline-flex items-center">
           <img src="/brand/logo.webp" alt={marca} className="h-12 w-auto mix-blend-multiply" />
@@ -34,11 +25,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
         {/* Menú de escritorio */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="relative text-sm font-medium text-stone-600 hover:text-stone-900 transition after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-brand-500 after:transition-all hover:after:w-full"
-            >
+            <a key={l.href} href={l.href} className="text-sm text-stone-600 hover:text-rose-500 transition">
               {l.label}
             </a>
           ))}
@@ -88,7 +75,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
               <a
                 href={l.href}
                 onClick={cerrar}
-                className="block py-3 text-stone-700 hover:text-brand-700 transition"
+                className="block py-3 text-stone-700 hover:text-rose-500 transition"
               >
                 {l.label}
               </a>
