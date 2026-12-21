@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
+import FloatingPhotos from '@/components/FloatingPhotos';
 import ScrollProgress from '@/components/ScrollProgress';
 import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
@@ -105,21 +106,8 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Tarjeta decorativa, más pequeña */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15 }}
-            className="mx-auto w-full max-w-xs"
-          >
-            <div className="rounded-3xl bg-gradient-to-b from-brand-100 to-white p-8 text-center shadow-xl ring-1 ring-black/5">
-              <p className="text-xs tracking-[0.3em] uppercase text-brand-700">Bodas · XV años</p>
-              <p className="font-script text-6xl text-brand-500 mt-4">Hola</p>
-              <p className="font-titulo text-stone-700 mt-4">Te invitamos a celebrar</p>
-              <div className="mx-auto mt-6 h-px w-16 bg-brand-300" />
-              <p className="text-sm text-stone-500 mt-4">Tu fecha · Tu lugar · Tu mensaje</p>
-            </div>
-          </motion.div>
+          {/* Fotos flotantes */}
+          <FloatingPhotos />
         </div>
       </section>
 

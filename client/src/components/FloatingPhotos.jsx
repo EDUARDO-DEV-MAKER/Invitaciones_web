@@ -1,0 +1,31 @@
+import { motion } from 'motion/react';
+
+// Fotos que flotan suavemente. Para usar tus fotos, ponlas en public/fotos/
+// y cambia las rutas de `fotos`. Cada foto tiene su propio ritmo para que se vea natural.
+const fotos = [
+  { src: '/catalogo/invitacion-1.svg', alt: 'Invitación de boda', className: 'w-40 md:w-48 -rotate-6 left-0 top-8', duracion: 6, retraso: 0 },
+  { src: '/catalogo/invitacion-2.svg', alt: 'Invitación de XV años', className: 'w-44 md:w-56 rotate-3 right-0 top-0', duracion: 7, retraso: 0.8 },
+  { src: '/catalogo/invitacion-3.svg', alt: 'Invitación de bautizo', className: 'w-36 md:w-44 rotate-2 left-10 bottom-0', duracion: 5.5, retraso: 1.6 },
+];
+
+export default function FloatingPhotos() {
+  return (
+    <div className="relative mx-auto h-[26rem] w-full max-w-md md:h-[30rem]">
+      {fotos.map((f) => (
+        <motion.div
+          key={f.src}
+          className={`absolute rounded-2xl bg-white p-2 shadow-xl ring-1 ring-black/5 ${f.className}`}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1, y: [0, -18, 0] }}
+          transition={{
+            opacity: { duration: 0.6, delay: f.retraso },
+            scale: { duration: 0.6, delay: f.retraso },
+            y: { duration: f.duracion, repeat: Infinity, ease: 'easeInOut', delay: f.retraso },
+          }}
+        >
+          <img src={f.src} alt={f.alt} className="w-full rounded-xl object-cover" loading="lazy" />
+        </motion.div>
+      ))}
+    </div>
+  );
+}
