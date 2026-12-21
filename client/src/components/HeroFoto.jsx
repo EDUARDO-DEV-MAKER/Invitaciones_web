@@ -1,62 +1,68 @@
 import { motion, useScroll, useTransform } from 'motion/react';
-import { Sparkles, MessageCircle } from 'lucide-react';
-import FloatingPhotos from '@/components/FloatingPhotos';
+import { Sparkles } from 'lucide-react';
 
-// Portada con foto de fondo. La imagen se mueve un poco al bajar (parallax)
-// y el sombreado se oscurece poco a poco conforme el usuario baja.
+// Portada: foto grande de fondo que se desvanece hacia el fondo claro,
+// texto con tipografía serif y acento en script, y un teléfono con la invitación.
 // Para cambiar la foto, reemplaza public/fotos/hero.jpg.
 export default function HeroFoto() {
   const { scrollY } = useScroll();
-  const sombra = useTransform(scrollY, [0, 700], [0.35, 0.85]);
-  const desplazamiento = useTransform(scrollY, [0, 700], [0, 120]);
+  const desplazamiento = useTransform(scrollY, [0, 700], [0, 90]);
 
   return (
-    <section className="relative isolate overflow-hidden min-h-[90vh] flex items-center bg-stone-800">
-      {/* Foto de fondo con parallax */}
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-brand-50 via-white to-brand-50">
+      {/* Foto grande de fondo, desvanecida hacia la izquierda */}
       <motion.div
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center bg-gradient-to-br from-stone-700 via-stone-800 to-stone-900"
-        style={{ backgroundImage: "url('/fotos/hero.jpg')", y: desplazamiento }}
+        className="absolute inset-0 -z-10 bg-cover bg-center bg-gradient-to-br from-brand-100 to-brand-200"
+        style={{
+          backgroundImage: "url('/fotos/hero.jpg')",
+          y: desplazamiento,
+          maskImage: 'linear-gradient(to right, transparent 0%, black 45%)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 45%)',
+        }}
       />
+      {/* Capa suave para que el texto siempre se lea */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-white/90 via-white/60 to-transparent" />
 
-      {/* Sombreado que se intensifica al bajar */}
-      <motion.div aria-hidden="true" className="absolute inset-0 -z-10 bg-stone-950" style={{ opacity: sombra }} />
-
-      <div className="relative max-w-6xl mx-auto w-full px-6 py-24 grid items-center gap-16 lg:grid-cols-2">
+      <div className="relative max-w-6xl mx-auto w-full px-6 py-20 md:py-28 grid items-center gap-12 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-center lg:text-left text-white"
+          className="text-center lg:text-left"
         >
-          <p className="text-xs tracking-[0.3em] uppercase text-brand-300">Invitaciones web</p>
-          <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mt-4">
-            Invitaciones web
-            <span className="block font-script text-brand-400 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
-              para tu evento
-            </span>
+          <h1 className="font-titulo text-5xl sm:text-6xl lg:text-6xl font-normal text-stone-800 whitespace-nowrap leading-tight">
+            Invitaciones Web
           </h1>
-          <p className="mt-6 text-stone-200 max-w-xl mx-auto lg:mx-0 text-lg">
-            Diseñamos invitaciones digitales elegantes para bodas, XV años, bautizos y cumpleaños.
-            Tus invitados las abren desde WhatsApp, con mapa y cuenta regresiva.
+          <span className="block font-script text-brand-600 text-4xl sm:text-5xl lg:text-6xl mt-2">
+            para Bodas y XV Años
+          </span>
+          <p className="mt-6 text-stone-600 max-w-xl mx-auto lg:mx-0 text-lg font-titulo">
+            Diseños hermosos, modernos y personalizados para compartir un momento tan especial.
           </p>
-          <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-10">
+          <div className="flex justify-center lg:justify-start mt-10">
             <a
               href="#catalogo"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-500 px-7 py-3 font-semibold text-stone-900 hover:bg-brand-400 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-8 py-4 font-semibold text-white shadow-lg shadow-brand-500/30 transition"
             >
-              <Sparkles className="size-4" /> Ver catálogo
-            </a>
-            <a
-              href="#cotizar"
-              className="inline-flex items-center gap-2 rounded-full border border-white/60 px-7 py-3 font-semibold text-white hover:bg-white/10 transition"
-            >
-              <MessageCircle className="size-4" /> Cotizar por WhatsApp
+              <Sparkles className="size-4" /> Ver catálogo <span aria-hidden="true">→</span>
             </a>
           </div>
         </motion.div>
 
-        <FloatingPhotos />
+        {/* Teléfono con la invitación */}
+        <motion.div
+          initial={{ opacity: 0, y: 40, rotate: 4 }}
+          animate={{ opacity: 1, y: 0, rotate: 0 }}
+          transition={{ duration: 0.9, delay: 0.15 }}
+          className="mx-auto w-full max-w-xs"
+        >
+          <div className="rounded-[2.5rem] bg-stone-900 p-3 shadow-2xl ring-1 ring-black/10">
+            <div className="rounded-[2rem] overflow-hidden bg-white aspect-[9/16]">
+              <img src="/catalogo/invitacion-2.svg" alt="Ejemplo de invitación digital" className="size-full object-cover" />
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

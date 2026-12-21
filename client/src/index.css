@@ -6,17 +6,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Color base de la marca (amarillo). Cambia aquí y se actualiza todo el sitio. */
-  --color-brand-50: #fefce8;
-  --color-brand-100: #fef9c3;
-  --color-brand-200: #fef08a;
-  --color-brand-300: #fde047;
-  --color-brand-400: #facc15;
-  --color-brand-500: #eab308;
-  --color-brand-600: #ca8a04;
-  --color-brand-700: #a16207;
-  --color-brand-800: #854d0e;
-  --color-brand-900: #713f12;
+  /* Color base de la marca (rosa). Cambia aquí y se actualiza todo el sitio. */
+  --color-brand-50: #fdf2f4;
+  --color-brand-100: #fce7eb;
+  --color-brand-200: #f9d0d9;
+  --color-brand-300: #f4aab9;
+  --color-brand-400: #ec8aa0;
+  --color-brand-500: #d86b85;
+  --color-brand-600: #c25674;
+  --color-brand-700: #a3445e;
+  --color-brand-800: #843a50;
+  --color-brand-900: #5f2a3b;
   --font-sans: "Poppins", sans-serif;
   --font-titulo: "Playfair Display", serif;
   --font-script: "Great Vibes", cursive;
@@ -72,8 +72,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #eab308;
-  --primary-foreground: #1c1917;
+  --primary: #c25674;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
