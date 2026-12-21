@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Heart, Sparkles, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import Navbar from '@/components/Navbar';
 import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
@@ -85,13 +86,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-rose-50">
-      {/* Menú */}
-      <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
-          <span className="font-titulo text-2xl font-bold">cafe_invitaciones</span>
-          <Button size="sm">Cotizar</Button>
-        </div>
-      </header>
+      <Navbar marca="cafe_invitaciones" />
 
       {/* Portada */}
       <section className="max-w-3xl mx-auto text-center px-6 pt-20 pb-24 md:pt-28 md:pb-32">
