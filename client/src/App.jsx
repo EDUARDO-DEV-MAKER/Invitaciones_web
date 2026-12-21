@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'motion/react';
-import { Sparkles, Check, MessageCircle } from 'lucide-react';
+import { Sparkles, Check, MessageCircle, Palette, Smartphone, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
@@ -9,7 +9,7 @@ import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
 
-// Catálogo de 10 invitaciones. Completa `imagen` (ruta en /public o URL) y `enlace` cuando las tengas.
+// Catálogo de 10 invitaciones. Cambia `imagen` y `enlace` cuando tengas los diseños reales.
 const catalogo = Array.from({ length: 10 }, (_, i) => ({
   id: i + 1,
   nombre: `Invitación ${i + 1}`,
@@ -17,63 +17,46 @@ const catalogo = Array.from({ length: 10 }, (_, i) => ({
   enlace: '#',
 }));
 
-// Ejemplos visuales de diseños (datos de muestra, no vienen de la API)
-const disenos = [
+const servicios = [
   {
-    id: 1,
-    tipo: 'Boda',
-    titulo: 'Ana & Luis',
-    fecha: '15 · MAYO · 2027',
-    lugar: 'Jardín Las Palmas',
-    estilo: 'Clásico',
-    nombreDiseno: 'Jardín clásico',
-    descripcion: 'Tonos crema y dorado con tipografía elegante.',
-    fondo: 'bg-gradient-to-b from-amber-50 to-stone-100',
-    borde: 'border-amber-300',
-    acento: 'text-amber-700',
-    etiqueta: 'bg-amber-100 text-amber-800',
+    icono: Palette,
+    titulo: 'Diseño a tu medida',
+    texto: 'Elegimos colores, tipografía y estilo según el tipo de evento y tu gusto.',
   },
   {
-    id: 2,
-    tipo: 'XV años',
-    titulo: 'Sofía',
-    fecha: '20 · JUNIO · 2027',
-    lugar: 'Salón Imperial',
-    estilo: 'Romántico',
-    nombreDiseno: 'Rosa glam',
-    descripcion: 'Rosa pastel con detalles brillantes.',
-    fondo: 'bg-gradient-to-b from-rose-100 to-pink-50',
-    borde: 'border-rose-300',
-    acento: 'text-rose-500',
-    etiqueta: 'bg-rose-100 text-rose-700',
+    icono: Smartphone,
+    titulo: 'Se ve bien en el celular',
+    texto: 'Tus invitados abren la invitación desde cualquier teléfono, sin descargar nada.',
   },
   {
-    id: 3,
-    tipo: 'Bautizo',
-    titulo: 'Mateo',
-    fecha: '8 · OCTUBRE · 2027',
-    lugar: 'Parroquia San José',
-    estilo: 'Minimalista',
-    nombreDiseno: 'Blanco sereno',
-    descripcion: 'Azul suave y líneas limpias para un día tranquilo.',
-    fondo: 'bg-gradient-to-b from-sky-50 to-white',
-    borde: 'border-sky-200',
-    acento: 'text-sky-700',
-    etiqueta: 'bg-sky-100 text-sky-800',
+    icono: Share2,
+    titulo: 'Compártela por WhatsApp',
+    texto: 'Un enlace listo para enviar, con mapa, cuenta regresiva y confirmación de asistencia.',
+  },
+];
+
+const pasos = [
+  { numero: '01', titulo: 'Elige un diseño', texto: 'Revisa el catálogo o pídenos una propuesta para tu evento.' },
+  { numero: '02', titulo: 'Envíanos tus datos', texto: 'Nombres, fecha, lugar, mapa y el mensaje que quieres mostrar.' },
+  { numero: '03', titulo: 'Comparte tu invitación', texto: 'Te entregamos el enlace listo para mandar a tus invitados.' },
+];
+
+const preguntas = [
+  {
+    pregunta: '¿Cuánto tiempo tarda una invitación?',
+    respuesta: 'Depende del paquete. Con los datos completos, la mayoría está lista en pocos días.',
   },
   {
-    id: 4,
-    tipo: 'Cumpleaños',
-    titulo: 'Valeria',
-    fecha: '3 · AGOSTO · 2027',
-    lugar: 'Casa Club Los Pinos',
-    estilo: 'Divertido',
-    nombreDiseno: 'Fiesta vibrante',
-    descripcion: 'Colores intensos y un estilo juvenil y alegre.',
-    fondo: 'bg-gradient-to-b from-violet-100 to-fuchsia-50',
-    borde: 'border-violet-300',
-    acento: 'text-violet-700',
-    etiqueta: 'bg-violet-100 text-violet-800',
+    pregunta: '¿Puedo hacer cambios después?',
+    respuesta: 'Sí. Puedes pedir correcciones de fecha, lugar o texto antes del evento.',
+  },
+  {
+    pregunta: '¿Mis invitados necesitan instalar algo?',
+    respuesta: 'No. La invitación se abre directamente en el navegador del teléfono.',
+  },
+  {
+    pregunta: '¿Cómo puedo pagar?',
+    respuesta: 'Te confirmamos las opciones de pago al cotizar por WhatsApp.',
   },
 ];
 
@@ -90,7 +73,6 @@ export default function App() {
 
       {/* Portada */}
       <section className="relative overflow-hidden">
-        {/* Halo decorativo de fondo */}
         <div className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-rose-200/40 blur-3xl" />
 
         <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid items-center gap-16 lg:grid-cols-2">
@@ -101,15 +83,14 @@ export default function App() {
             className="text-center lg:text-left"
           >
             <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-tight">
-              Tu evento
+              Invitaciones web
               <span className="block font-script text-rose-400 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
-                inolvidable
+                para tu evento
               </span>
-              desde el primer mensaje.
             </h1>
             <p className="mt-6 text-stone-500 max-w-xl mx-auto lg:mx-0 text-lg">
-              Una invitación elegante que tus invitados abren desde WhatsApp, con mapa,
-              cuenta regresiva y confirmación de asistencia.
+              Diseñamos invitaciones digitales elegantes para bodas, XV años, bautizos y cumpleaños.
+              Tus invitados las abren desde WhatsApp, con mapa y cuenta regresiva.
             </p>
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-10">
               <Button size="lg" asChild>
@@ -121,51 +102,63 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Maqueta de celular con una invitación de ejemplo */}
+          {/* Tarjeta decorativa, más pequeña */}
           <motion.div
-            initial={{ opacity: 0, y: 40, rotate: -4 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.15 }}
-            className="relative mx-auto w-full max-w-xs sm:max-w-sm"
+            className="mx-auto w-full max-w-xs"
           >
-            <div className="relative rounded-[2.5rem] bg-stone-900 p-3 shadow-2xl ring-1 ring-black/10">
-              <div className="rounded-[2rem] overflow-hidden bg-white aspect-[9/16]">
-                <img
-                  src="/catalogo/invitacion-2.svg"
-                  alt="Ejemplo de invitación digital"
-                  className="size-full object-cover"
-                />
-              </div>
+            <div className="rounded-3xl bg-gradient-to-b from-rose-100 to-white p-8 text-center shadow-xl ring-1 ring-black/5">
+              <p className="text-xs tracking-[0.3em] uppercase text-rose-500">Bodas · XV años</p>
+              <p className="font-script text-6xl text-rose-400 mt-4">Hola</p>
+              <p className="font-titulo text-stone-700 mt-4">Te invitamos a celebrar</p>
+              <div className="mx-auto mt-6 h-px w-16 bg-rose-300" />
+              <p className="text-sm text-stone-500 mt-4">Tu fecha · Tu lugar · Tu mensaje</p>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.8 }}
-              className="absolute -right-2 sm:-right-8 top-16 flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 shadow-lg"
-            >
-              <Check className="size-4 text-emerald-600" />
-              <span className="text-sm font-semibold text-stone-700">RSVP recibido</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 1 }}
-              className="absolute -left-2 sm:-left-10 bottom-20 flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 shadow-lg"
-            >
-              <MessageCircle className="size-4 text-rose-500" />
-              <span className="text-sm font-semibold text-stone-700">Lista para enviar</span>
-            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Catálogo: 10 invitaciones (espacios listos para tus páginas) */}
+      {/* Servicios */}
+      <section id="servicios" className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Lo que incluye tu invitación</h2>
+          <p className="text-stone-500 mt-2">Todo lo necesario para invitar con estilo</p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {servicios.map((s) => (
+            <div key={s.titulo} className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
+              <s.icono className="size-8 text-rose-400" />
+              <h3 className="font-titulo text-xl font-bold text-stone-800 mt-5">{s.titulo}</h3>
+              <p className="text-stone-500 mt-2">{s.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Proceso */}
+      <section id="proceso" className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Cómo funciona</h2>
+          <p className="text-stone-500 mt-2">Tres pasos para tener tu invitación lista</p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-3">
+          {pasos.map((p) => (
+            <div key={p.numero}>
+              <p className="font-script text-5xl text-rose-400">{p.numero}</p>
+              <h3 className="font-titulo text-xl font-bold text-stone-800 mt-2">{p.titulo}</h3>
+              <p className="text-stone-500 mt-2">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Catálogo */}
       <section id="catalogo" className="max-w-6xl mx-auto px-6 pb-24">
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Catálogo de invitaciones</h2>
-          <p className="text-stone-500 mt-2">Explora las 10 invitaciones disponibles</p>
+          <p className="text-stone-500 mt-2">Explora nuestros diseños</p>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -188,40 +181,6 @@ export default function App() {
               </div>
               <h3 className="font-titulo text-base font-bold text-stone-800 mt-3">{c.nombre}</h3>
             </motion.a>
-          ))}
-        </div>
-      </section>
-
-      {/* Diseños */}
-      <section id="disenos" className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="text-center mb-12">
-          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Diseños para cada evento</h2>
-          <p className="text-stone-500 mt-2">Cada invitación se adapta a los colores y el estilo de tu celebración</p>
-        </div>
-
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {disenos.map((d, i) => (
-            <motion.article
-              key={d.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="group"
-            >
-              <div
-                className={`relative aspect-[3/4] rounded-2xl ${d.fondo} shadow-md ring-1 ring-black/5 overflow-hidden flex flex-col items-center justify-center text-center p-6 transition group-hover:-translate-y-1 group-hover:shadow-xl`}
-              >
-                <div className={`absolute inset-3 rounded-xl border ${d.borde} pointer-events-none`} />
-                <p className={`text-xs tracking-[0.3em] uppercase ${d.acento}`}>{d.tipo}</p>
-                <p className={`font-script text-5xl mt-3 ${d.acento}`}>{d.titulo}</p>
-                <p className="font-titulo text-stone-700 mt-3 text-sm">{d.fecha}</p>
-                <p className="text-stone-500 text-xs mt-1">{d.lugar}</p>
-                <span className={`mt-6 text-[11px] px-3 py-1 rounded-full ${d.etiqueta}`}>{d.estilo}</span>
-              </div>
-              <h3 className="font-titulo text-lg font-bold text-stone-800 mt-4">{d.nombreDiseno}</h3>
-              <p className="text-sm text-stone-500">{d.descripcion}</p>
-            </motion.article>
           ))}
         </div>
       </section>
@@ -263,7 +222,9 @@ export default function App() {
                   </CardContent>
 
                   <CardFooter>
-                    <Button className="w-full" size="lg" variant={destacado ? 'default' : 'outline'}>Lo quiero</Button>
+                    <Button className="w-full" size="lg" variant={destacado ? 'default' : 'outline'} asChild>
+                      <a href="#cotizar">Lo quiero</a>
+                    </Button>
                   </CardFooter>
                 </Card>
               </motion.div>
@@ -272,11 +233,50 @@ export default function App() {
         </div>
       </section>
 
-      {/* Cotizar (aquí irá el contacto por WhatsApp) */}
-      <section id="cotizar" className="max-w-3xl mx-auto px-6 pb-24 text-center scroll-mt-20">
-        <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Cotizar</h2>
-        <p className="text-stone-500 mt-2">Pronto podrás pedir tu cotización por WhatsApp</p>
+      {/* Preguntas frecuentes */}
+      <section id="faq" className="max-w-3xl mx-auto px-6 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Preguntas frecuentes</h2>
+        </div>
+        <div className="divide-y divide-stone-200 rounded-2xl bg-white ring-1 ring-black/5 shadow-sm">
+          {preguntas.map((f) => (
+            <details key={f.pregunta} className="group p-6">
+              <summary className="cursor-pointer list-none flex items-center justify-between font-semibold text-stone-800">
+                {f.pregunta}
+                <span className="text-rose-400 transition group-open:rotate-45 text-2xl leading-none">+</span>
+              </summary>
+              <p className="text-stone-500 mt-3">{f.respuesta}</p>
+            </details>
+          ))}
+        </div>
       </section>
+
+      {/* Cotizar */}
+      <section id="cotizar" className="max-w-4xl mx-auto px-6 pb-24 scroll-mt-20">
+        <div className="rounded-3xl bg-stone-900 text-center px-8 py-16 shadow-xl">
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-white">¿Listo para tu invitación?</h2>
+          <p className="text-stone-300 mt-3 max-w-xl mx-auto">
+            Cuéntanos sobre tu evento y te enviamos una cotización.
+          </p>
+          <Button size="lg" variant="secondary" className="mt-8" disabled>
+            <MessageCircle /> Cotizar por WhatsApp (próximamente)
+          </Button>
+        </div>
+      </section>
+
+      {/* Pie de página */}
+      <footer className="border-t border-stone-200 bg-white">
+        <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <p className="font-titulo text-lg font-bold text-stone-800">cafe_invitaciones</p>
+          <nav className="flex flex-wrap justify-center gap-6 text-sm text-stone-600">
+            <a href="#servicios" className="hover:text-rose-500 transition">Servicios</a>
+            <a href="#catalogo" className="hover:text-rose-500 transition">Catálogo</a>
+            <a href="#paquetes" className="hover:text-rose-500 transition">Paquetes</a>
+            <a href="#faq" className="hover:text-rose-500 transition">Preguntas</a>
+          </nav>
+          <p className="text-xs text-stone-400">© {new Date().getFullYear()} cafe_invitaciones</p>
+        </div>
+      </footer>
     </div>
   );
 }
