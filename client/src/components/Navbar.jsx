@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 // Enlaces de la barra: cada uno apunta a una sección de la página.
@@ -12,11 +12,20 @@ const navLinks = [
 
 export default function Navbar({ marca = 'cafe_invitaciones' }) {
   const [abierto, setAbierto] = useState(false);
+  const [desplazado, setDesplazado] = useState(false);
+
+  // Agrega sombra a la barra cuando la página ya no está arriba del todo
+  useEffect(() => {
+    const onScroll = () => setDesplazado(window.scrollY > 10);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const cerrar = () => setAbierto(false);
 
   return (
     <>
-    <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
+    <header className={`sticky top-0 z-10 backdrop-blur bg-white/80 border-b transition-shadow duration-300 ${desplazado ? 'shadow-md' : 'shadow-none'}`}>
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
         <a href="#" aria-label={marca} className="inline-flex items-center">
           <img src="/brand/logo.webp" alt={marca} className="h-12 w-auto mix-blend-multiply" />

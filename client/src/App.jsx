@@ -5,6 +5,8 @@ import { Sparkles, Check, MessageCircle, Palette, Smartphone, Share2 } from 'luc
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
+import Reveal from '@/components/Reveal';
+import ScrollProgress from '@/components/ScrollProgress';
 import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
@@ -69,6 +71,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-brand-50">
+      <ScrollProgress />
       <Navbar marca="cafe_invitaciones" />
 
       {/* Portada */}
@@ -122,6 +125,7 @@ export default function App() {
 
       {/* Servicios */}
       <section id="servicios" className="max-w-6xl mx-auto px-6 pb-24">
+        <Reveal>
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Lo que incluye tu invitación</h2>
           <p className="text-stone-500 mt-2">Todo lo necesario para invitar con estilo</p>
@@ -135,10 +139,12 @@ export default function App() {
             </div>
           ))}
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Proceso */}
       <section id="proceso" className="max-w-6xl mx-auto px-6 pb-24">
+        <Reveal>
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Cómo funciona</h2>
           <p className="text-stone-500 mt-2">Tres pasos para tener tu invitación lista</p>
@@ -152,10 +158,12 @@ export default function App() {
             </div>
           ))}
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Catálogo */}
       <section id="catalogo" className="max-w-6xl mx-auto px-6 pb-24">
+        <Reveal>
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Catálogo de invitaciones</h2>
           <p className="text-stone-500 mt-2">Explora nuestros diseños</p>
@@ -183,10 +191,12 @@ export default function App() {
             </motion.a>
           ))}
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Paquetes */}
       <section id="paquetes" className="max-w-6xl mx-auto px-6 pb-24">
+        <Reveal>
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Paquetes</h2>
           <p className="text-stone-500 mt-2">Elige el que mejor se adapte a tu evento</p>
@@ -231,10 +241,12 @@ export default function App() {
             );
           })}
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Preguntas frecuentes */}
       <section id="faq" className="max-w-3xl mx-auto px-6 pb-24">
+        <Reveal>
         <div className="text-center mb-12">
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Preguntas frecuentes</h2>
         </div>
@@ -249,10 +261,12 @@ export default function App() {
             </details>
           ))}
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Cotizar */}
       <section id="cotizar" className="max-w-4xl mx-auto px-6 pb-24 scroll-mt-20">
+        <Reveal>
         <div className="rounded-3xl bg-white px-8 py-14 text-center ring-1 ring-stone-200 shadow-sm">
           <div className="mx-auto h-1 w-16 rounded-full bg-brand-500" />
           <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-900 mt-8">
@@ -269,7 +283,8 @@ export default function App() {
           </span>
           <p className="mt-3 text-xs text-stone-400">Disponible próximamente</p>
         </div>
-      </section>
+        </Reveal>
+            </section>
 
       {/* Pie de página */}
       <footer className="border-t border-brand-200 bg-brand-50 text-stone-700">
