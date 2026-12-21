@@ -18,7 +18,9 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
     <>
     <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-16">
-        <a href="#" className="font-titulo text-2xl font-bold">{marca}</a>
+        <a href="#" aria-label={marca} className="inline-flex items-center">
+          <img src="/brand/logo.webp" alt={marca} className="h-12 w-auto mix-blend-multiply" />
+        </a>
 
         {/* Menú de escritorio */}
         <nav className="hidden md:flex items-center gap-8">
