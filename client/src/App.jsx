@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'motion/react';
-import { Heart, Sparkles, Check } from 'lucide-react';
+import { Sparkles, Check, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
@@ -89,31 +89,77 @@ export default function App() {
       <Navbar marca="cafe_invitaciones" />
 
       {/* Portada */}
-      <section className="max-w-3xl mx-auto text-center px-6 pt-20 pb-24 md:pt-28 md:pb-32">
-        <motion.div
-          className="flex flex-col items-center"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <Badge variant="secondary" className="mb-6">✨ Invitaciones digitales</Badge>
-          <p className="font-script text-5xl md:text-7xl text-rose-400">Tu evento, inolvidable</p>
-          <h1 className="font-titulo text-3xl md:text-5xl font-bold mt-4 text-stone-800">
-            Bodas, XV años y más
-          </h1>
-          <p className="mt-5 text-stone-500 max-w-xl">
-            Una invitación elegante que tus invitados abren desde WhatsApp, con mapa,
-            cuenta regresiva y confirmación de asistencia.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
-            <Button size="lg" asChild>
-              <a href="#paquetes"><Heart /> Ver paquetes</a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a href="#catalogo"><Sparkles /> Ver catálogo</a>
-            </Button>
-          </div>
-        </motion.div>
+      <section className="relative overflow-hidden">
+        {/* Halo decorativo de fondo */}
+        <div className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-rose-200/40 blur-3xl" />
+
+        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid items-center gap-16 lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center lg:text-left"
+          >
+            <Badge variant="secondary" className="mb-6">✨ Invitaciones digitales</Badge>
+            <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-tight">
+              Tu evento
+              <span className="block font-script text-rose-400 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
+                inolvidable
+              </span>
+              desde el primer mensaje.
+            </h1>
+            <p className="mt-6 text-stone-500 max-w-xl mx-auto lg:mx-0 text-lg">
+              Una invitación elegante que tus invitados abren desde WhatsApp, con mapa,
+              cuenta regresiva y confirmación de asistencia.
+            </p>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-10">
+              <Button size="lg" asChild>
+                <a href="#catalogo"><Sparkles /> Ver catálogo</a>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <a href="#cotizar"><MessageCircle /> Cotizar por WhatsApp</a>
+              </Button>
+            </div>
+          </motion.div>
+
+          {/* Maqueta de celular con una invitación de ejemplo */}
+          <motion.div
+            initial={{ opacity: 0, y: 40, rotate: -4 }}
+            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            transition={{ duration: 0.9, delay: 0.15 }}
+            className="relative mx-auto w-full max-w-xs sm:max-w-sm"
+          >
+            <div className="relative rounded-[2.5rem] bg-stone-900 p-3 shadow-2xl ring-1 ring-black/10">
+              <div className="rounded-[2rem] overflow-hidden bg-white aspect-[9/16]">
+                <img
+                  src="/catalogo/invitacion-1.svg"
+                  alt="Ejemplo de invitación digital"
+                  className="size-full object-cover"
+                />
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8 }}
+              className="absolute -right-2 sm:-right-8 top-16 flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 shadow-lg"
+            >
+              <Check className="size-4 text-emerald-600" />
+              <span className="text-sm font-semibold text-stone-700">RSVP recibido</span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 1 }}
+              className="absolute -left-2 sm:-left-10 bottom-20 flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 shadow-lg"
+            >
+              <MessageCircle className="size-4 text-rose-500" />
+              <span className="text-sm font-semibold text-stone-700">Lista para enviar</span>
+            </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* Catálogo: 10 invitaciones (espacios listos para tus páginas) */}
