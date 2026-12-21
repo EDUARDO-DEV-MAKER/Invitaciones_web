@@ -4,9 +4,9 @@ import { Menu, X } from 'lucide-react';
 // Enlaces de la barra: cada uno apunta a una sección de la página.
 // Para agregar o quitar secciones, edita este arreglo.
 const navLinks = [
-  { label: 'Paquetes', href: '#paquetes' },
+  { label: 'Servicios', href: '#servicios' },
   { label: 'Catálogo', href: '#catalogo' },
-  { label: 'Diseños', href: '#disenos' },
+  { label: 'Paquetes', href: '#paquetes' },
   { label: 'Cotizar', href: '#cotizar' },
 ];
 
