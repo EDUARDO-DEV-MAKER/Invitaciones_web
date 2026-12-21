@@ -134,3 +134,13 @@
     @apply font-sans;
   }
 }
+
+/* Desplazamiento suave al hacer clic en los enlaces de la barra */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Que la barra fija no tape el título de cada sección */
+section[id] {
+  scroll-margin-top: 5rem;
+}
