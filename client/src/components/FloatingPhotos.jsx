@@ -3,14 +3,14 @@ import { motion } from 'motion/react';
 // Fotos que flotan suavemente. Para usar tus fotos, ponlas en public/fotos/
 // y cambia las rutas de `fotos`. Cada foto tiene su propio ritmo para que se vea natural.
 const fotos = [
-  { src: '/catalogo/invitacion-1.svg', alt: 'Invitación de boda', className: 'w-40 md:w-48 -rotate-6 left-0 top-20', duracion: 6, retraso: 0 },
-  { src: '/catalogo/invitacion-2.svg', alt: 'Invitación de XV años', className: 'w-40 md:w-48 rotate-3 right-0 top-0', duracion: 7, retraso: 0.8 },
-  { src: '/catalogo/invitacion-3.svg', alt: 'Invitación de bautizo', className: 'w-36 md:w-44 rotate-2 left-1/2 -translate-x-1/2 bottom-0', duracion: 5.5, retraso: 1.6 },
+  { src: '/catalogo/invitacion-1.svg', alt: 'Invitación de boda', className: 'w-40 md:w-44 -rotate-6 left-4 top-14', duracion: 6, retraso: 0 },
+  { src: '/catalogo/invitacion-2.svg', alt: 'Invitación de XV años', className: 'w-40 md:w-44 rotate-3 right-4 top-0', duracion: 7, retraso: 0.8 },
+  { src: '/catalogo/invitacion-3.svg', alt: 'Invitación de bautizo', className: 'w-36 md:w-40 rotate-2 left-1/2 -translate-x-1/2 bottom-4', duracion: 5.5, retraso: 1.6 },
 ];
 
 export default function FloatingPhotos() {
   return (
-    <div className="relative mx-auto h-[28rem] w-full max-w-lg md:h-[36rem]">
+    <div className="relative mx-auto h-[26rem] w-full max-w-md md:h-[30rem]">
       {fotos.map((f) => (
         <motion.div
           key={f.src}
