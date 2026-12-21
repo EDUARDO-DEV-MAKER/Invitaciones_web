@@ -8,6 +8,14 @@ import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
 
+// Catálogo de 10 invitaciones. Completa `imagen` (ruta en /public o URL) y `enlace` cuando las tengas.
+const catalogo = Array.from({ length: 10 }, (_, i) => ({
+  id: i + 1,
+  nombre: `Invitación ${i + 1}`,
+  imagen: null,
+  enlace: '#',
+}));
+
 // Ejemplos visuales de diseños (datos de muestra, no vienen de la API)
 const disenos = [
   {
@@ -107,10 +115,41 @@ export default function App() {
               <a href="#paquetes"><Heart /> Ver paquetes</a>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href="#disenos"><Sparkles /> Ver ejemplos</a>
+              <a href="#catalogo"><Sparkles /> Ver catálogo</a>
             </Button>
           </div>
         </motion.div>
+      </section>
+
+      {/* Catálogo: 10 invitaciones (espacios listos para tus páginas) */}
+      <section id="catalogo" className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-800">Catálogo de invitaciones</h2>
+          <p className="text-stone-500 mt-2">Explora las 10 invitaciones disponibles</p>
+        </div>
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          {catalogo.map((c, i) => (
+            <motion.a
+              key={c.id}
+              href={c.enlace}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (i % 5) * 0.08 }}
+              className="group block"
+            >
+              <div className="aspect-[3/4] rounded-2xl bg-stone-100 ring-1 ring-black/5 shadow-sm flex items-center justify-center overflow-hidden transition group-hover:-translate-y-1 group-hover:shadow-xl">
+                {c.imagen ? (
+                  <img src={c.imagen} alt={c.nombre} className="size-full object-cover" />
+                ) : (
+                  <span className="font-titulo text-stone-400 text-sm">Página {c.id}</span>
+                )}
+              </div>
+              <h3 className="font-titulo text-base font-bold text-stone-800 mt-3">{c.nombre}</h3>
+            </motion.a>
+          ))}
+        </div>
       </section>
 
       {/* Diseños */}
