@@ -241,19 +241,20 @@ export default function App() {
             </section>
 
       {/* Pie de página */}
-      <footer className="bg-brand-900 text-brand-100">
+      <footer className="relative bg-stone-950 text-stone-400">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500 to-transparent" />
         <div className="max-w-6xl mx-auto px-6 py-14 grid gap-12 md:grid-cols-3">
           <div>
-            <div className="inline-block rounded-2xl bg-white p-3 shadow-lg">
+            <div className="inline-block rounded-2xl bg-white p-3 shadow-lg ring-1 ring-brand-500/30">
               <img src="/brand/logo.webp" alt="cafe_invitaciones" className="h-14 w-auto" />
             </div>
-            <p className="mt-5 text-sm text-brand-200/80 max-w-xs">
+            <p className="mt-5 text-sm text-stone-400 max-w-xs">
               Invitaciones web elegantes para bodas, XV años, bautizos y cumpleaños.
             </p>
           </div>
 
           <div>
-            <h3 className="font-titulo text-lg font-bold text-brand-50">Explora</h3>
+            <h3 className="font-titulo text-lg font-bold text-white">Explora</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="#servicios" className="hover:text-brand-400 transition">Servicios</a></li>
               <li><a href="#catalogo" className="hover:text-brand-400 transition">Catálogo</a></li>
@@ -263,16 +264,16 @@ export default function App() {
           </div>
 
           <div>
-            <h3 className="font-titulo text-lg font-bold text-brand-50">Contacto</h3>
+            <h3 className="font-titulo text-lg font-bold text-white">Contacto</h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li><a href="#cotizar" className="hover:text-brand-400 transition">Cotizar por WhatsApp</a></li>
-              <li className="text-brand-200/70">Horario de atención: próximamente</li>
+              <li className="text-stone-500">Horario de atención: próximamente</li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-brand-800">
-          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-200/70">
+        <div className="border-t border-stone-800">
+          <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
             <p>© {new Date().getFullYear()} cafe_invitaciones. Todos los derechos reservados.</p>
             <p>Hecho para celebrar momentos.</p>
           </div>
