@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'motion/react';
-import { Sparkles, Check, MessageCircle, Palette, Smartphone, Share2 } from 'lucide-react';
+import { Check, MessageCircle, Palette, Smartphone, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
-import FloatingPhotos from '@/components/FloatingPhotos';
+import HeroFoto from '@/components/HeroFoto';
 import ScrollProgress from '@/components/ScrollProgress';
 import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
@@ -75,41 +75,7 @@ export default function App() {
       <ScrollProgress />
       <Navbar marca="cafe_invitaciones" />
 
-      {/* Portada */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-brand-200/40 blur-3xl" />
-
-        <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid items-center gap-16 lg:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center lg:text-left"
-          >
-            <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-tight">
-              Invitaciones web
-              <span className="block font-script text-brand-500 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
-                para tu evento
-              </span>
-            </h1>
-            <p className="mt-6 text-stone-500 max-w-xl mx-auto lg:mx-0 text-lg">
-              Diseñamos invitaciones digitales elegantes para bodas, XV años, bautizos y cumpleaños.
-              Tus invitados las abren desde WhatsApp, con mapa y cuenta regresiva.
-            </p>
-            <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-10">
-              <Button size="lg" asChild>
-                <a href="#catalogo"><Sparkles /> Ver catálogo</a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#cotizar"><MessageCircle /> Cotizar por WhatsApp</a>
-              </Button>
-            </div>
-          </motion.div>
-
-          {/* Fotos flotantes */}
-          <FloatingPhotos />
-        </div>
-      </section>
+      <HeroFoto />
 
       {/* Servicios */}
       <section id="servicios" className="max-w-6xl mx-auto px-6 pb-24">
