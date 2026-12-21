@@ -25,7 +25,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
         {/* Menú de escritorio */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm text-stone-600 hover:text-rose-500 transition">
+            <a key={l.href} href={l.href} className="text-sm text-stone-600 hover:text-brand-700 transition">
               {l.label}
             </a>
           ))}
@@ -75,7 +75,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
               <a
                 href={l.href}
                 onClick={cerrar}
-                className="block py-3 text-stone-700 hover:text-rose-500 transition"
+                className="block py-3 text-stone-700 hover:text-brand-700 transition"
               >
                 {l.label}
               </a>
