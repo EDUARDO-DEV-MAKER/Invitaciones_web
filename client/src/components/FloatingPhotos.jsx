@@ -5,9 +5,9 @@ import { motion } from 'motion/react';
 // No redirigen a ningún lado: son solo vista previa.
 // Mientras `url` sea null, se muestra una invitación de ejemplo.
 const tarjetas = [
-  { alt: 'Vista previa 1', placeholder: '/catalogo/invitacion-1.svg', url: null, className: 'left-0 top-20 -rotate-6', duracion: 6, retraso: 0 },
-  { alt: 'Vista previa 2', placeholder: '/catalogo/invitacion-2.svg', url: null, className: 'right-0 top-0 rotate-3', duracion: 7, retraso: 0.8 },
-  { alt: 'Vista previa 3', placeholder: '/catalogo/invitacion-3.svg', url: null, className: 'left-1/2 -translate-x-1/2 bottom-0 rotate-2', duracion: 5.5, retraso: 1.6 },
+  { alt: 'Vista previa 1', placeholder: '/catalogo/invitacion-1.svg', url: `https://tuinvitacionweb.com.mx/Mayela&Eduardo?tiw=Z1uF5`, className: 'left-0 top-20 -rotate-6', duracion: 6, retraso: 0 },
+  { alt: 'Vista previa 2', placeholder: '/catalogo/invitacion-2.svg', url: `https://tuinvitacionweb.com.mx/Mayela&Eduardo?tiw=Z1uF5`, className: 'right-0 top-0 rotate-3', duracion: 7, retraso: 0.8 },
+  { alt: 'Vista previa 3', placeholder: '/catalogo/invitacion-3.svg', url: `https://tuinvitacionweb.com.mx/Mayela&Eduardo?tiw=Z1uF5`, className: 'left-1/2 -translate-x-1/2 bottom-0 rotate-2', duracion: 5.5, retraso: 1.6 },
 ];
 
 export default function FloatingPhotos() {
