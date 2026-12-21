@@ -1,0 +1,17 @@
+import { motion } from 'motion/react';
+
+// Hace que su contenido aparezca suavemente al entrar en pantalla.
+// Úsalo para envolver secciones: <Reveal><div>...</div></Reveal>
+export default function Reveal({ children, delay = 0, className = '' }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, delay, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
