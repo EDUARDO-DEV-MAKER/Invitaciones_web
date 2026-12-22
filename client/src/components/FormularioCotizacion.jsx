@@ -63,7 +63,7 @@ export default function FormularioCotizacion() {
       <div className="md:col-span-2 text-center">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-8 py-3 text-sm font-semibold text-stone-900 shadow-lg shadow-brand-500/30 transition"
         >
           <MessageCircle className="size-4" /> Enviar cotización por WhatsApp
         </button>
