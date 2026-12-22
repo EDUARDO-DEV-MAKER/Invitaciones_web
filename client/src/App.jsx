@@ -8,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import Reveal from '@/components/Reveal';
 import ScrollProgress from '@/components/ScrollProgress';
 import FloatingPhotos from '@/components/FloatingPhotos';
+import FormularioCotizacion from '@/components/FormularioCotizacion';
 import {
   Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter,
 } from '@/components/ui/card';
@@ -255,17 +256,18 @@ export default function App() {
       {/* Cotizar */}
       <section id="cotizar" className="max-w-4xl mx-auto px-6 pb-24 scroll-mt-20">
         <Reveal>
-        <div className="rounded-3xl bg-white text-center px-8 py-16 shadow-sm ring-1 ring-stone-200">
-          <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-900">¿Listo para tu invitación?</h2>
-          <p className="text-stone-500 mt-3 max-w-xl mx-auto">
-            Cuéntanos sobre tu evento y te enviamos una cotización.
-          </p>
-          <Button size="lg" className="mt-8 bg-brand-500 text-white hover:bg-brand-600 disabled:opacity-100" disabled>
-            <MessageCircle /> Cotizar por WhatsApp (próximamente)
-          </Button>
-        </div>
+          <div className="rounded-3xl bg-white px-6 md:px-12 py-14 text-center ring-1 ring-stone-200 shadow-sm">
+            <div className="mx-auto h-1 w-16 rounded-full bg-brand-500" />
+            <h2 className="font-titulo text-3xl md:text-4xl font-bold text-stone-900 mt-8">
+              ¿Listo para tu invitación?
+            </h2>
+            <p className="text-stone-500 mt-3 max-w-xl mx-auto">
+              Cuéntanos sobre tu evento y te enviamos una cotización personalizada por WhatsApp.
+            </p>
+            <FormularioCotizacion />
+          </div>
         </Reveal>
-            </section>
+      </section>
 
       {/* Pie de página */}
       <footer className="relative bg-gradient-to-b from-white to-brand-50 text-stone-600">
