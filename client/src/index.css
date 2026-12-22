@@ -6,17 +6,32 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* Color base de la marca (rosa). Cambia aquí y se actualiza todo el sitio. */
-  --color-brand-50: #fdf2f4;
-  --color-brand-100: #fce7eb;
-  --color-brand-200: #f9d0d9;
-  --color-brand-300: #f4aab9;
-  --color-brand-400: #ec8aa0;
-  --color-brand-500: #d86b85;
-  --color-brand-600: #c25674;
-  --color-brand-700: #a3445e;
-  --color-brand-800: #843a50;
-  --color-brand-900: #5f2a3b;
+  /* Paleta de la marca. Cambia aquí y se actualiza todo el sitio.
+     brand-500 = color principal; brand-600 = hover; brand-700 = acentos (café);
+     brand-800 = uso poco frecuente (vino); brand-900 = texto oscuro (espresso). */
+  --color-brand-50: #f5efe6;
+  --color-brand-100: #efe6d8;
+  --color-brand-200: #e6d6c0;
+  --color-brand-300: #e6d6c0;
+  --color-brand-400: #e3d2bc;
+  --color-brand-500: #d9c5ad;
+  --color-brand-600: #c4ae92;
+  --color-brand-700: #a17b65;
+  --color-brand-800: #753b49;
+  --color-brand-900: #38242b;
+
+  /* Neutros de la página: tonos cálidos tomados de la paleta */
+  --color-stone-50: #fbf8f3;
+  --color-stone-100: #f5efe6;
+  --color-stone-200: #e8ddcc;
+  --color-stone-300: #d9c5ad;
+  --color-stone-400: #a8968a;
+  --color-stone-500: #8a7a70;
+  --color-stone-600: #6e5f58;
+  --color-stone-700: #4f4040;
+  --color-stone-800: #38242b;
+  --color-stone-900: #2a1a21;
+  --color-stone-950: #1e1216;
   --font-sans: "Poppins", sans-serif;
   --font-titulo: "Playfair Display", serif;
   --font-script: "Great Vibes", cursive;
@@ -72,8 +87,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #d9c5ad;
+  --primary-foreground: #38242b;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);

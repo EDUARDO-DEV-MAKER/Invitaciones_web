@@ -53,7 +53,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
             ))}
             <a
               href="#cotizar"
-              className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-brand-500/25 transition"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-5 py-2 text-sm font-semibold text-stone-900 shadow-md shadow-brand-500/25 transition"
             >
               Cotizar
             </a>
@@ -124,7 +124,7 @@ export default function Navbar({ marca = 'cafe_invitaciones' }) {
           <a
             href="#cotizar"
             onClick={cerrar}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-6 py-3 font-semibold text-white shadow-md shadow-brand-500/25 transition"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 hover:bg-brand-600 px-6 py-3 font-semibold text-stone-900 shadow-md shadow-brand-500/25 transition"
           >
             <MessageCircle className="size-4" /> Cotizar
           </a>

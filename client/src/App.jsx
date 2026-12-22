@@ -73,13 +73,13 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-rose-50">
+    <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-brand-50">
       <ScrollProgress />
       <Navbar marca="cafe_invitaciones" />
 
       {/* Portada */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-rose-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 -right-32 size-[32rem] rounded-full bg-brand-500/40 blur-3xl" />
 
         <div className="relative max-w-6xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 grid items-center gap-16 lg:grid-cols-2">
           <motion.div
@@ -90,7 +90,7 @@ export default function App() {
           >
             <h1 className="font-titulo text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-800 leading-tight">
               Invitaciones web
-              <span className="block font-script text-rose-400 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
+              <span className="block font-script text-brand-700 text-5xl sm:text-6xl lg:text-7xl font-normal mt-2">
                 para tu evento
               </span>
             </h1>
@@ -122,7 +122,7 @@ export default function App() {
         <div className="grid gap-8 md:grid-cols-3">
           {servicios.map((s) => (
             <div key={s.titulo} className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5">
-              <s.icono className="size-8 text-rose-400" />
+              <s.icono className="size-8 text-brand-700" />
               <h3 className="font-titulo text-xl font-bold text-stone-800 mt-5">{s.titulo}</h3>
               <p className="text-stone-500 mt-2">{s.texto}</p>
             </div>
@@ -141,7 +141,7 @@ export default function App() {
         <div className="grid gap-8 md:grid-cols-3">
           {pasos.map((p) => (
             <div key={p.numero}>
-              <p className="font-script text-5xl text-rose-400">{p.numero}</p>
+              <p className="font-script text-5xl text-brand-700">{p.numero}</p>
               <h3 className="font-titulo text-xl font-bold text-stone-800 mt-2">{p.titulo}</h3>
               <p className="text-stone-500 mt-2">{p.texto}</p>
             </div>
@@ -201,9 +201,9 @@ export default function App() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.15 }}
               >
-                <Card className={`h-full flex flex-col text-center ${destacado ? 'border-rose-300 shadow-xl lg:scale-105' : 'shadow-sm'}`}>
+                <Card className={`h-full flex flex-col text-center ${destacado ? 'border-brand-500 shadow-xl lg:scale-105' : 'shadow-sm'}`}>
                   <CardHeader className="items-center">
-                    {destacado && <Badge className="mx-auto mb-2 bg-rose-400">Más vendido</Badge>}
+                    {destacado && <Badge className="mx-auto mb-2 bg-brand-700 text-white">Más vendido</Badge>}
                     <CardTitle className="font-titulo text-2xl">{p.nombre}</CardTitle>
                     <CardDescription>{p.descripcion}</CardDescription>
                   </CardHeader>
@@ -214,9 +214,9 @@ export default function App() {
                       <span className="text-base font-normal text-stone-500"> MXN</span>
                     </p>
                     <ul className="text-sm text-stone-600 space-y-2 text-left">
-                      <li className="flex gap-2"><Check className="size-4 text-rose-400 mt-0.5" /> Diseño responsive</li>
-                      <li className="flex gap-2"><Check className="size-4 text-rose-400 mt-0.5" /> Enlace para WhatsApp</li>
-                      <li className="flex gap-2"><Check className="size-4 text-rose-400 mt-0.5" /> Soporte personalizado</li>
+                      <li className="flex gap-2"><Check className="size-4 text-brand-700 mt-0.5" /> Diseño responsive</li>
+                      <li className="flex gap-2"><Check className="size-4 text-brand-700 mt-0.5" /> Enlace para WhatsApp</li>
+                      <li className="flex gap-2"><Check className="size-4 text-brand-700 mt-0.5" /> Soporte personalizado</li>
                     </ul>
                   </CardContent>
 
@@ -244,7 +244,7 @@ export default function App() {
             <details key={f.pregunta} className="group p-6">
               <summary className="cursor-pointer list-none flex items-center justify-between font-semibold text-stone-800">
                 {f.pregunta}
-                <span className="text-rose-400 transition group-open:rotate-45 text-2xl leading-none">+</span>
+                <span className="text-brand-700 transition group-open:rotate-45 text-2xl leading-none">+</span>
               </summary>
               <p className="text-stone-500 mt-3">{f.respuesta}</p>
             </details>
