@@ -6,6 +6,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+  /* Color base de la marca (rosa). Cambia aquí y se actualiza todo el sitio. */
+  --color-brand-50: #fdf2f4;
+  --color-brand-100: #fce7eb;
+  --color-brand-200: #f9d0d9;
+  --color-brand-300: #f4aab9;
+  --color-brand-400: #ec8aa0;
+  --color-brand-500: #d86b85;
+  --color-brand-600: #c25674;
+  --color-brand-700: #a3445e;
+  --color-brand-800: #843a50;
+  --color-brand-900: #5f2a3b;
   --font-sans: "Poppins", sans-serif;
   --font-titulo: "Playfair Display", serif;
   --font-script: "Great Vibes", cursive;
