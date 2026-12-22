@@ -7,31 +7,33 @@
 
 @theme {
   /* Paleta de la marca. Cambia aquí y se actualiza todo el sitio.
-     brand-500 = color principal; brand-600 = hover; brand-700 = acentos (café);
-     brand-800 = uso poco frecuente (vino); brand-900 = texto oscuro (espresso). */
-  --color-brand-50: #f5efe6;
-  --color-brand-100: #efe6d8;
-  --color-brand-200: #e6d6c0;
-  --color-brand-300: #e6d6c0;
-  --color-brand-400: #e3d2bc;
-  --color-brand-500: #d9c5ad;
-  --color-brand-600: #c4ae92;
-  --color-brand-700: #a17b65;
-  --color-brand-800: #753b49;
-  --color-brand-900: #38242b;
+     brand-500 = principal (verde bosque); brand-600/700 = hover y acentos (verde salvia profundo);
+     brand-200/100 = bordes (verde eucalipto); brand-300/400 = detalles (verde salvia);
+     brand-50 = fondos (marfil cálido); dorado = márgenes y detalles finos. */
+  --color-brand-50: #F5F1E8;
+  --color-brand-100: #AAB8A5;
+  --color-brand-200: #AAB8A5;
+  --color-brand-300: #879783;
+  --color-brand-400: #879783;
+  --color-brand-500: #34483C;
+  --color-brand-600: #465A4C;
+  --color-brand-700: #465A4C;
+  --color-brand-800: #34483C;
+  --color-brand-900: #34483C;
+  --color-dorado: #C6AD78;
 
-  /* Neutros de la página: tonos cálidos tomados de la paleta */
-  --color-stone-50: #fbf8f3;
-  --color-stone-100: #f5efe6;
-  --color-stone-200: #e8ddcc;
-  --color-stone-300: #d9c5ad;
-  --color-stone-400: #a8968a;
-  --color-stone-500: #8a7a70;
-  --color-stone-600: #6e5f58;
-  --color-stone-700: #4f4040;
-  --color-stone-800: #38242b;
-  --color-stone-900: #2a1a21;
-  --color-stone-950: #1e1216;
+  /* Neutros de la página: tonos de la misma paleta */
+  --color-stone-50: #F5F1E8;
+  --color-stone-100: #F5F1E8;
+  --color-stone-200: #AAB8A5;
+  --color-stone-300: #AAB8A5;
+  --color-stone-400: #879783;
+  --color-stone-500: #879783;
+  --color-stone-600: #465A4C;
+  --color-stone-700: #465A4C;
+  --color-stone-800: #34483C;
+  --color-stone-900: #34483C;
+  --color-stone-950: #34483C;
   --font-sans: "Poppins", sans-serif;
   --font-titulo: "Playfair Display", serif;
   --font-script: "Great Vibes", cursive;
@@ -87,8 +89,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: #d9c5ad;
-  --primary-foreground: #38242b;
+  --primary: #34483C;
+  --primary-foreground: #F5F1E8;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
